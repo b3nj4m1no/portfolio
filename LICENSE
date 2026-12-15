@@ -1,23 +1,35 @@
-Copyright (c) 2025-present Matthew Gasparetti. All rights reserved.
+Copyright (c) 2025-2026 Matthew Gasparetti. All rights reserved.
 
-This repository is made available for personal reference and non-commercial
-learning. You may view and fork it on GitHub for those purposes only.
+This repository contains the source and content of https://www.rnatthew.tech.
+It is public so that people can read it and learn from it. It is not open
+source.
 
-Without prior written permission from the author, you may not:
+What you can do
 
-- copy, redistribute, republish, or rehost the site's content, including its
-  text, images, and articles;
-- reuse or adapt the site's design, layouts, or custom styling as a template
-  for another project;
-- incorporate or distribute code or other materials from this repository in
-  another project; or
-- use any part of this repository or site for commercial purposes.
+- Read the code and the content, and fork the repository on GitHub, as the
+  GitHub Terms of Service allow.
+- Run a copy locally to study how the site is built.
+- Quote short passages from the articles, with a link back to the original.
 
-All rights not expressly granted above are reserved. This is a custom,
-limited-use license and is not an open-source license.
+What you can't do without my written permission
 
-Hugo and the Blowfish theme are third-party projects and remain subject to
-their own licenses. This license does not replace or modify those licenses.
+- Copy, republish or rehost the articles, text or images, in whole or in part,
+  beyond the short quotes above.
+- Use the site's design, layouts or styling as the base for another site.
+- Copy code or configuration from this repository into another project.
+- Use any part of the repository or the site for commercial purposes.
 
-For permission requests, contact the author via
-https://github.com/b3nj4m1no.
+Third-party material
+
+Hugo and the Blowfish theme are separate projects with their own licenses, and
+they stay under them. Blowfish is MIT-licensed, and some files in this
+repository, such as the template overrides in layouts/, are modified copies of
+Blowfish files. Those parts remain under the MIT license and its copyright
+notice. Logos, names and other material that belong to third parties (for
+example the teams and events mentioned on the site) are not covered by this
+license and remain the property of their owners.
+
+Everything not expressly allowed above is reserved. This is not an open-source
+license.
+
+Permission requests: https://www.rnatthew.tech/contact/
