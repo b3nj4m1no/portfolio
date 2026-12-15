@@ -50,11 +50,11 @@ collections:
     media_folder: ''
     public_folder: ''
     fields:
-      - label: Hide this post from the public site
+      - label: Unpublish this post (keep it editable)
         name: draft
         widget: boolean
         default: true
-        hint: 'Checked = hidden; uncheck to make it visible after publishing the workflow change.'
+        hint: 'Checked = hidden from the site after publishing this workflow change. Use Delete only to remove the post file.'
       - { label: Title, name: title, widget: string }
       - label: Date
         name: date
