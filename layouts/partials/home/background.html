@@ -118,3 +118,20 @@
     data-image-id="background-image"
     {{ if $homepageImage }}data-image-url="{{ $homepageImage.RelPermalink }}"{{ end }}></script>
 {{ end }}
+{{ $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "@id" (printf "%s#person" site.Home.Permalink)
+  "name" site.Params.Author.name
+  "url" site.Home.Permalink
+  "sameAs" (slice "https://github.com/b3nj4m1no" "https://www.instagram.com/_mqtthew_")
+  "jobTitle" "Cybersecurity Enthusiast"
+  "knowsAbout" (slice "Cybersecurity" "CTF" "Penetration Testing" "Web Security")
+  "memberOf" (slice
+    (dict "@type" "Organization" "name" "CodeVinci" "url" "https://codevinci.it")
+    (dict "@type" "Organization" "name" "HAVCE")
+    (dict "@type" "Organization" "name" "Aetruria")
+    (dict "@type" "Organization" "name" "ERRNO")
+  )
+}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
