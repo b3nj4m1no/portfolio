@@ -31,16 +31,16 @@ collections:
     media_folder: ''
     public_folder: ''
     fields:
+      - label: Hide this post from the public site
+        name: draft
+        widget: boolean
+        default: true
+        hint: 'Checked = hidden; uncheck to make it visible after publishing the workflow change.'
       - { label: Title, name: title, widget: string }
       - label: Date
         name: date
         widget: datetime
         format: 'YYYY-MM-DDTHH:mm:ssZ'
-      - label: Hide from the public site
-        name: draft
-        widget: boolean
-        default: true
-        hint: 'Checked means `draft: true`; uncheck it before publishing the post to the site.'
       - { label: Summary, name: summary, widget: text, required: false }
       - { label: Tags, name: tags, widget: list, required: false }
       - { label: 'Show table of contents', name: showTableOfContents, widget: boolean, required: false }
