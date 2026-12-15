@@ -17,10 +17,16 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Read Hugo version
+        id: hugo-version
+        run: |
+          version="$(jq -er '.build.env.HUGO_VERSION' vercel.json)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Set up Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.146.0"
+          hugo-version: ${{ steps.hugo-version.outputs.version }}
           extended: true
 
       - name: Build site
