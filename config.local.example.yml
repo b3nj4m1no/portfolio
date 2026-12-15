@@ -43,6 +43,7 @@ collections:
         format: 'YYYY-MM-DDTHH:mm:ssZ'
       - { label: Summary, name: summary, widget: text, required: false }
       - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Categories, name: categories, widget: list, required: false }
       - { label: 'Show table of contents', name: showTableOfContents, widget: boolean, required: false }
       - { label: 'Show author', name: showAuthor, widget: boolean, required: false }
       - { label: Authors, name: authors, widget: list, required: false }
