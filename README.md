@@ -42,6 +42,8 @@ To enable login, create a GitHub OAuth App with homepage `https://www.rnatthew.t
 
 The OAuth token uses the `public_repo` scope, which can write to all public repositories the account can access. Decap also checks that the signed-in user can write to this repository. For a smaller exposure, consider a dedicated GitHub account or organization for the site.
 
+For local CMS testing, run `hugo server -D` and `MODE=git npx decap-server` in a clean checkout, then open `http://localhost:1313/admin/`. The proxy's default filesystem mode does not support the editorial workflow; Git mode does, but creates local branches and commits every repository change. Keep those test commits local and make sure there are no unrelated changes for it to include.
+
 ## License
 
 See [LICENSE](LICENSE). The terms for this repository are limited, so check them before reusing any code or content. Hugo and Blowfish keep their own licenses.

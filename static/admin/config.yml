@@ -27,6 +27,7 @@ collections:
     extension: md
     format: yaml-frontmatter
     create: true
+    delete: true
     media_folder: ''
     public_folder: ''
     fields:
@@ -35,7 +36,11 @@ collections:
         name: date
         widget: datetime
         format: 'YYYY-MM-DDTHH:mm:ssZ'
-      - { label: 'Draft (hidden from the site)', name: draft, widget: boolean, default: true }
+      - label: Hide from the public site
+        name: draft
+        widget: boolean
+        default: true
+        hint: 'Checked means `draft: true`; uncheck it before publishing the post to the site.'
       - { label: Summary, name: summary, widget: text, required: false }
       - { label: Tags, name: tags, widget: list, required: false }
       - { label: 'Show table of contents', name: showTableOfContents, widget: boolean, required: false }
