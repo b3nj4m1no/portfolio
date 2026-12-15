@@ -1,17 +1,12 @@
-# Matthew Gasparetti — Portfolio
+# rnatthew.tech
 
-Source code for [rnatthew.tech](https://www.rnatthew.tech/), a personal site built with Hugo and the Blowfish theme.
+Source for my personal site and blog, [rnatthew.tech](https://www.rnatthew.tech). It's a static site built with [Hugo](https://gohugo.io/) and the [Blowfish](https://github.com/nunocoracao/blowfish) theme, hosted on Vercel.
 
-## Requirements
+![Screenshot of the home page](assets/screenshot.png)
 
-- Hugo Extended `0.146.0`
-- Git
+## Running it locally
 
-Blowfish is included as a Git submodule, pinned to `v2.98.0`.
-
-## Local development
-
-Clone the repository with its submodules:
+You need Git and Hugo Extended 0.146.0. That's the version Vercel and CI use, so a newer or older one may build differently.
 
 ```sh
 git clone --recurse-submodules https://github.com/b3nj4m1no/portfolio.git
@@ -19,39 +14,26 @@ cd portfolio
 hugo server --buildDrafts
 ```
 
-Open [http://localhost:1313](http://localhost:1313). For an existing checkout, initialize the theme with:
+The site is then at http://localhost:1313. If you cloned without `--recurse-submodules`, the `themes/` folder will be empty. Fix it with:
 
 ```sh
 git submodule update --init --recursive
 ```
 
-## Build and deployment
+To produce the production build: `hugo --minify`. The output goes to `public/`.
 
-Build the production site locally with:
+## How it's put together
 
-```sh
-hugo --minify
-```
+- `content/` holds the pages and blog posts.
+- `config/_default/` holds the Hugo and Blowfish settings.
+- `layouts/` and `assets/` hold my template overrides and custom CSS. I try to keep the overrides few, since each one has to be checked when the theme is updated.
+- `themes/blowfish` is a Git submodule pinned to v2.98.0.
+- `vercel.json` pins the Hugo version, redirects the bare domain to `www` and sets the security headers.
 
-Hugo writes the generated site to `public/`. The project is deployed on Vercel; `vercel.json` pins the Hugo version and configures the canonical `www` domain redirect and response headers.
+## Deployment and checks
 
-## Project structure
-
-| Path | Purpose |
-| --- | --- |
-| `content/` | Site pages and blog posts |
-| `config/_default/` | Hugo and Blowfish configuration |
-| `assets/` | Custom CSS and image assets |
-| `layouts/` | Hugo template overrides |
-| `themes/blowfish/` | Blowfish theme submodule |
-| `.github/workflows/ci.yml` | Build, link-check, and Lighthouse workflow |
-
-The site publishes its sitemap at `/sitemap.xml`, its crawler rules at `/robots.txt`, and RSS feeds at `/index.xml` and `/blog/index.xml`.
-
-## Checks
-
-GitHub Actions runs on pushes and pull requests. It builds the site with `hugo --minify`, checks links in the generated HTML, and runs Lighthouse CI. Lighthouse reports are uploaded as workflow artifacts.
+Vercel builds and publishes every push to `main`. The GitHub Actions workflow in `.github/workflows/ci.yml` builds the site, checks the links in the generated HTML and runs Lighthouse CI. The Lighthouse reports are saved as workflow artifacts.
 
 ## License
 
-This repository has limited-use terms; see [LICENSE](LICENSE) before using or reusing its code or content. Hugo and Blowfish are distributed under their own licenses.
+See [LICENSE](LICENSE). The terms for this repository are limited, so check them before reusing any code or content. Hugo and Blowfish keep their own licenses.
