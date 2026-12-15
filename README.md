@@ -20,7 +20,7 @@ The site is then at http://localhost:1313. If you cloned without `--recurse-subm
 git submodule update --init --recursive
 ```
 
-To produce the production build: `hugo --minify`. The output goes to `public/`.
+To produce the production build: `hugo --cleanDestinationDir --minify`. The output goes to `public/`; cleaning the destination removes pages for content deleted since the previous local build.
 
 ## How it's put together
 
