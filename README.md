@@ -6,7 +6,7 @@ Source for my personal site and blog, [rnatthew.tech](https://www.rnatthew.tech)
 
 ## Running it locally
 
-You need Git and Hugo Extended 0.146.0. That's the version Vercel and CI use, so a newer or older one may build differently.
+You need Git and Hugo Extended 0.154.5. That's the version Vercel and CI use, so a newer or older one may build differently.
 
 ```sh
 git clone --recurse-submodules https://github.com/b3nj4m1no/portfolio.git
@@ -33,6 +33,14 @@ To produce the production build: `hugo --minify`. The output goes to `public/`.
 ## Deployment and checks
 
 Vercel builds and publishes every push to `main`. The GitHub Actions workflow in `.github/workflows/ci.yml` builds the site, checks the links in the generated HTML and runs Lighthouse CI. The Lighthouse reports are saved as workflow artifacts.
+
+## CMS
+
+The admin panel is available at `/admin/`. It uses Decap CMS to edit Markdown page bundles under `content/blog`. Saving a post opens a pull request; publishing it squashes the changes into one commit on `main`. New posts default to `draft: true` and stay off the public site until you clear that field.
+
+To enable login, create a GitHub OAuth App with homepage `https://www.rnatthew.tech` and callback `https://www.rnatthew.tech/api/callback`. Add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` to the Vercel project environment variables; `SITE_ORIGIN` is optional and defaults to `https://www.rnatthew.tech`. Login is only expected to work on the production host, not preview deployments.
+
+The OAuth token uses the `public_repo` scope, which can write to all public repositories the account can access. Decap also checks that the signed-in user can write to this repository. For a smaller exposure, consider a dedicated GitHub account or organization for the site.
 
 ## License
 
