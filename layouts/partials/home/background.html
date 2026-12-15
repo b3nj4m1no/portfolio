@@ -79,14 +79,16 @@
               <div class="flex flex-wrap justify-center">
                 {{ range $links := . }}
                   {{ range $name, $url := $links }}
+                    {{ $label := cond (eq $name "github") "GitHub" ($name | title) }}
                     <a
                       class="home-hero__link hover:text-primary-400"
                       href="{{ $url }}"
                       target="_blank"
-                      aria-label="{{ $name | title }}"
-                      title="{{ $name | title }}"
+                      aria-label="{{ $label }}"
+                      title="{{ $label }}"
                       rel="me noopener noreferrer">
-                      {{ partial "icon.html" $name }}
+                      <span aria-hidden="true">{{ partial "icon.html" $name }}</span>
+                      <span class="sr-only">{{ $label }}</span>
                     </a>
                   {{ end }}
                 {{ end }}
