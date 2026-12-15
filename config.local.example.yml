@@ -18,12 +18,31 @@ media_folder: static/images/uploads
 public_folder: /images/uploads
 
 collections:
+  - name: blog-directory
+    label: Blog directory
+    files:
+      - name: blog
+        label: Blog
+        file: content/blog/_index.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Description, name: description, widget: string, required: false }
+          - { label: Body, name: body, widget: markdown, required: false }
   - name: posts
     label: Blog posts
     label_singular: Blog post
     folder: content/blog
-    path: '{{slug}}/index'
     slug: '{{slug}}'
+    nested:
+      depth: 5
+      summary: '{{title}}'
+      subfolders: true
+    meta:
+      path:
+        widget: string
+        label: Folder path
+        required: false
+        index_file: index
     extension: md
     format: yaml-frontmatter
     create: true
@@ -43,7 +62,6 @@ collections:
         format: 'YYYY-MM-DDTHH:mm:ssZ'
       - { label: Summary, name: summary, widget: text, required: false }
       - { label: Tags, name: tags, widget: list, required: false }
-      - { label: Categories, name: categories, widget: list, required: false }
       - { label: 'Show table of contents', name: showTableOfContents, widget: boolean, required: false }
       - { label: 'Show author', name: showAuthor, widget: boolean, required: false }
       - { label: Authors, name: authors, widget: list, required: false }

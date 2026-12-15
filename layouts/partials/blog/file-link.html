@@ -1,6 +1,0 @@
-{{ $page := .page }}
-{{ $filename := printf "%s.md" (path.Base (path.Dir $page.File.Path)) }}
-<a class="{{ .class }}" href="{{ $page.RelPermalink }}" title="{{ $page.Title }}">
-  <span class="blog-explorer__markdown-icon" aria-hidden="true">MD</span>
-  <span class="blog-explorer__tree-label">{{ $filename }}</span>
-</a>

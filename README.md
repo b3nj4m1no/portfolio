@@ -36,7 +36,7 @@ Vercel builds and publishes every push to `main`. The GitHub Actions workflow in
 
 ## CMS
 
-The admin panel is available at `/admin/`. It uses Decap CMS to edit Markdown page bundles under `content/blog`. Saving a post opens a pull request; publishing it squashes the changes into one commit on `main`. New posts default to `draft: true` and stay off the public site until you clear that field.
+The admin panel is available at `/admin/`. The **Blog directory** collection edits `content/blog/_index.md`; **Blog posts** is a nested Explorer-style collection for Markdown page bundles under `content/blog`. Category folders are represented by paths in the post tree, while individual posts remain `index.md` page bundles. Saving a post opens a pull request; publishing it squashes the changes into one commit on `main`. New posts default to `draft: true` and stay off the public site until you clear that field.
 
 To enable login, create a GitHub OAuth App with homepage `https://www.rnatthew.tech` and callback `https://www.rnatthew.tech/api/callback`. Add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` to the Vercel project environment variables; `SITE_ORIGIN` is optional and defaults to `https://www.rnatthew.tech`. Login is only expected to work on the production host, not preview deployments.
 
