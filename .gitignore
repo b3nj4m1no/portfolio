@@ -18,3 +18,4 @@ Thumbs.db
 .env*
 !.env.example
 .vercel/
+static/admin/config.local.yml

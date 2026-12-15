@@ -1,0 +1,49 @@
+backend:
+  name: github
+  repo: b3nj4m1no/portfolio
+  branch: feat/cms
+  base_url: https://www.rnatthew.tech
+  auth_endpoint: api/auth
+  squash_merges: true
+  commit_messages:
+    create: 'content: add "{{slug}}"'
+    update: 'content: update "{{slug}}"'
+    delete: 'content: remove "{{slug}}"'
+
+publish_mode: editorial_workflow
+local_backend: true
+site_url: https://www.rnatthew.tech
+
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: content/blog
+    path: '{{slug}}/index'
+    slug: '{{slug}}'
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    delete: true
+    media_folder: ''
+    public_folder: ''
+    fields:
+      - label: Hide this post from the public site
+        name: draft
+        widget: boolean
+        default: true
+        hint: 'Checked = hidden; uncheck to make it visible after publishing the workflow change.'
+      - { label: Title, name: title, widget: string }
+      - label: Date
+        name: date
+        widget: datetime
+        format: 'YYYY-MM-DDTHH:mm:ssZ'
+      - { label: Summary, name: summary, widget: text, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: 'Show table of contents', name: showTableOfContents, widget: boolean, required: false }
+      - { label: 'Show author', name: showAuthor, widget: boolean, required: false }
+      - { label: Authors, name: authors, widget: list, required: false }
+      - { label: Body, name: body, widget: markdown }
