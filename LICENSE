@@ -1,18 +1,23 @@
-Copyright (c) 2025-present Matthew Gasparetti
+Copyright (c) 2025-present Matthew Gasparetti. All rights reserved.
 
-Permission is granted to view and fork this repository for personal
-reference or learning purposes only.
+This repository is made available for personal reference and non-commercial
+learning. You may view and fork it on GitHub for those purposes only.
 
-The following are NOT permitted without explicit written consent from
-the author:
+Without prior written permission from the author, you may not:
 
-- Redistributing, republishing, or rehosting the site content
-  (text, images, blog posts) in any form.
-- Using the site design, layout, or custom styling as a template
-  for another project.
-- Commercial use of any part of this repository.
+- copy, redistribute, republish, or rehost the site's content, including its
+  text, images, and articles;
+- reuse or adapt the site's design, layouts, or custom styling as a template
+  for another project;
+- incorporate or distribute code or other materials from this repository in
+  another project; or
+- use any part of this repository or site for commercial purposes.
 
-The underlying Hugo framework and Blowfish theme are subject to their
-own respective licenses.
+All rights not expressly granted above are reserved. This is a custom,
+limited-use license and is not an open-source license.
 
-For inquiries, reach out via https://github.com/b3nj4m1no.
+Hugo and the Blowfish theme are third-party projects and remain subject to
+their own licenses. This license does not replace or modify those licenses.
+
+For permission requests, contact the author via
+https://github.com/b3nj4m1no.
