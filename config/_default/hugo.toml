@@ -1,7 +1,7 @@
 # -- Site Configuration --
 
 theme = "blowfish"
-baseURL = "https://benjamin.codevinci.it/"
+baseURL = "https://www.rnatthew.tech/"
 defaultContentLanguage = "en"
 
 enableRobotsTXT = true
