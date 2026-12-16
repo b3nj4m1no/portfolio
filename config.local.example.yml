@@ -1,0 +1,84 @@
+backend:
+  name: github
+  repo: b3nj4m1no/portfolio
+  branch: feat/cms
+  base_url: https://www.rnatthew.tech
+  auth_endpoint: api/auth
+  squash_merges: true
+  commit_messages:
+    create: 'content: add "{{slug}}"'
+    update: 'content: update "{{slug}}"'
+    delete: 'content: remove "{{slug}}"'
+
+publish_mode: editorial_workflow
+local_backend: true
+site_url: https://www.rnatthew.tech
+
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: blog-directory
+    label: Blog directory
+    folder: content/blog
+    extension: md
+    format: yaml-frontmatter
+    nested:
+      depth: 1
+      summary: '{{title}}'
+      subfolders: true
+    meta:
+      path:
+        widget: string
+        label: Folder path
+        required: false
+        index_file: _index
+    create: false
+    delete: false
+    fields:
+      - label: Unpublish this page (keep it editable)
+        name: draft
+        widget: boolean
+        default: false
+        hint: 'Checked = hide the Blog section after publishing this workflow change. The section file stays editable.'
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown, required: false }
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: content/blog
+    slug: '{{slug}}/index'
+    nested:
+      depth: 5
+      summary: '{{title}}'
+      subfolders: true
+    meta:
+      path:
+        widget: string
+        label: Folder path
+        required: false
+        index_file: index
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    delete: true
+    media_folder: ''
+    public_folder: ''
+    fields:
+      - label: Unpublish this post (keep it editable)
+        name: draft
+        widget: boolean
+        default: true
+        hint: 'Checked = hidden from the site after publishing this workflow change. Use Delete only to remove the post file.'
+      - { label: Title, name: title, widget: string }
+      - label: Date
+        name: date
+        widget: datetime
+        format: 'YYYY-MM-DDTHH:mm:ssZ'
+      - { label: Summary, name: summary, widget: text, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: 'Show table of contents', name: showTableOfContents, widget: boolean, required: false }
+      - { label: 'Show author', name: showAuthor, widget: boolean, required: false }
+      - { label: Authors, name: authors, widget: list, required: false }
+      - { label: Body, name: body, widget: markdown }

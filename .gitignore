@@ -13,3 +13,9 @@ Thumbs.db
 
 # Hugo lock
 .hugo_build.lock
+
+# Local environment and Vercel
+.env*
+!.env.example
+.vercel/
+static/admin/config.local.yml
