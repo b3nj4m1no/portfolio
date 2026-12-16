@@ -18,32 +18,6 @@ media_folder: static/images/uploads
 public_folder: /images/uploads
 
 collections:
-  - name: blog-directory
-    label: Blog directory
-    folder: content/blog
-    extension: md
-    format: yaml-frontmatter
-    nested:
-      depth: 1
-      summary: '{{title}}'
-      subfolders: true
-    meta:
-      path:
-        widget: string
-        label: Folder path
-        required: false
-        index_file: _index
-    create: false
-    delete: false
-    fields:
-      - label: Unpublish this page (keep it editable)
-        name: draft
-        widget: boolean
-        default: false
-        hint: 'Checked = hide the Blog section after publishing this workflow change. The section file stays editable.'
-      - { label: Title, name: title, widget: string }
-      - { label: Description, name: description, widget: string, required: false }
-      - { label: Body, name: body, widget: markdown, required: false }
   - name: posts
     label: Blog posts
     label_singular: Blog post
