@@ -1,33 +1,46 @@
 Copyright (c) 2025-2026 Matthew Gasparetti. All rights reserved.
 
-This repository contains the source and content of https://www.rnatthew.tech.
+This repository holds the source and content of https://www.rnatthew.tech.
 It is public so that people can read it and learn from it. It is not open
 source.
 
 What you can do
 
 - Read the code and the content, and fork the repository on GitHub, as the
-  GitHub Terms of Service allow.
-- Run a copy locally to study how the site is built.
-- Quote short passages from the articles, with a link back to the original.
+  GitHub Terms of Service allow. A fork must keep this file.
+- Build and run a copy locally to study how the site works.
+- Quote short passages from the articles, a few sentences at most, with a link
+  to the original.
+- Take ideas and techniques from the site and implement them yourself, in your
+  own code and with your own wording.
 
 What you can't do without my written permission
 
 - Copy, republish or rehost the articles, text or images, in whole or in part,
   beyond the short quotes above.
-- Use the site's design, layouts or styling as the base for another site.
-- Copy code or configuration from this repository into another project.
-- Use any part of the repository or the site for commercial purposes.
+- Use the site's design, layouts or styling as the basis for another site.
+- Copy code or configuration files from this repository into another project.
+- Use any part of the repository or the site in a commercial product, service
+  or publication.
 
 Third-party material
 
 Hugo and the Blowfish theme are separate projects with their own licenses, and
 they stay under them. Blowfish is MIT-licensed, and some files in this
 repository, such as the template overrides in layouts/, are modified copies of
-Blowfish files. Those parts remain under the MIT license and its copyright
-notice. Logos, names and other material that belong to third parties (for
-example the teams and events mentioned on the site) are not covered by this
-license and remain the property of their owners.
+Blowfish files. Those files remain under the MIT license, and its copyright
+and permission notice is in themes/blowfish/LICENSE. Logos, names and other
+material that belong to third parties (for example the teams and events
+mentioned on the site) are not covered by this license and remain the property
+of their owners.
+
+Contributions
+
+If you send a pull request, you agree that I may use it under these same terms.
+
+No warranty
+
+The repository is provided "as is", without warranty of any kind.
 
 Everything not expressly allowed above is reserved. This is not an open-source
 license.
