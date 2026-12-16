@@ -48,7 +48,7 @@ collections:
     label: Blog posts
     label_singular: Blog post
     folder: content/blog
-    slug: '{{slug}}'
+    slug: '{{slug}}/index'
     nested:
       depth: 5
       summary: '{{title}}'
