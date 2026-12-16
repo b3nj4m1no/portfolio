@@ -1,13 +1,17 @@
 ---
-title: "NotCyber.IT Demo Writeups"
+draft: true
+title: test NotCyber.IT Demo Writeups
 date: 2026-02-28T12:00:00+01:00
-draft: false
-summary: "A collection of writeups for web, misc, crypto, and binary CTF-style challenges."
-tags: ["ctf", "writeup", "security"]
+summary: A collection of writeups for web, misc, crypto, and binary CTF-style
+  challenges.
+tags:
+  - ctf
+  - writeup
+  - security
 showTableOfContents: true
 showAuthor: false
 authors:
-  - "matthew-notcyber"
+  - matthew-notcyber
 ---
 
 This post collects the challenges I solved during the demo of the territorial selection for the NotCyber.IT program, a 4-hour CTF competition.
