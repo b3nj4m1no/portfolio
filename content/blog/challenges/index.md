@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: test NotCyber.IT Demo Writeups
 date: 2026-02-28T12:00:00+01:00
 summary: A collection of writeups for web, misc, crypto, and binary CTF-style
